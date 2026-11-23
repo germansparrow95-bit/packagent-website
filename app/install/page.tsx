@@ -10,7 +10,7 @@ export default function InstallPage() {
   return (
     <>
       <SiteHeader />
-      <main className="install-page">
+      <main className="install-page" id="main-content">
         <div className="install-hero">
           <span className="eyebrow">Install PackAgent</span>
           <h1>准备一台 Windows，<br />其余的交给安装向导。</h1>

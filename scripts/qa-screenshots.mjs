@@ -35,11 +35,12 @@ await desktop.waitForTimeout(1800);
 await inspect(desktop, "desktop");
 await desktop.screenshot({ path: `${outputDir}/desktop-hero.png` });
 
-await desktop.addStyleTag({
+const fallbackStyle = await desktop.addStyleTag({
   content:
     ".fallback-box-scene { opacity: 1 !important; } .hero-stage canvas { display: none !important; }",
 });
 await desktop.screenshot({ path: `${outputDir}/desktop-hero-fallback.png` });
+await fallbackStyle.evaluate((node) => node.remove());
 
 await desktop.getByRole("link", { name: "工作流", exact: true }).first().click();
 await desktop.waitForTimeout(250);
@@ -53,17 +54,53 @@ await desktop.locator('[role="tab"]').nth(3).click();
 await desktop.waitForTimeout(500);
 await desktop.screenshot({ path: `${outputDir}/desktop-workflow.png` });
 
+await desktop.getByRole("link", { name: "成果", exact: true }).first().click();
+await desktop.waitForTimeout(400);
+const outputActive = await desktop
+  .getByRole("link", { name: "成果", exact: true })
+  .first()
+  .getAttribute("aria-current");
+if (outputActive !== "page") {
+  errors.push("desktop: scroll-spy did not activate the outputs navigation link");
+}
+await desktop.screenshot({ path: `${outputDir}/desktop-outputs.png` });
+
 await desktop.locator("#capabilities").scrollIntoViewIfNeeded();
 await desktop.waitForTimeout(800);
 await desktop.screenshot({ path: `${outputDir}/desktop-capabilities.png` });
 
 await desktop.locator("#feedback").scrollIntoViewIfNeeded();
 await desktop.waitForTimeout(500);
+await desktop.locator(".feedback-form button[type='submit']").click();
+await desktop.waitForTimeout(150);
+const feedbackValidation = await desktop.locator(".feedback-status").textContent();
+if (!feedbackValidation?.includes("至少填写 5 个字符")) {
+  errors.push("desktop: inline feedback validation did not appear");
+}
 await desktop.screenshot({ path: `${outputDir}/desktop-feedback.png` });
 
 await desktop.locator("#download").scrollIntoViewIfNeeded();
 await desktop.waitForTimeout(800);
+const fullHash = (await desktop.locator(".download-verification > code").textContent())?.trim();
+if (fullHash?.length !== 64) {
+  errors.push("desktop: download panel does not expose the full SHA256 value");
+}
+if (!(await desktop.getByRole("button", { name: /复制哈希|已复制/ }).isVisible())) {
+  errors.push("desktop: SHA256 copy action is unavailable");
+}
 await desktop.screenshot({ path: `${outputDir}/desktop-download.png` });
+
+for (const path of ["/robots.txt", "/sitemap.xml"]) {
+  const response = await desktop.request.get(`http://localhost:3000${path}`);
+  if (!response.ok()) errors.push(`desktop: ${path} returned ${response.status()}`);
+}
+
+const compactDesktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await compactDesktop.goto("http://localhost:3000/", { waitUntil: "domcontentloaded" });
+await compactDesktop.locator("h1").first().waitFor();
+await compactDesktop.waitForTimeout(1200);
+await inspect(compactDesktop, "desktop-1280");
+await compactDesktop.screenshot({ path: `${outputDir}/desktop-1280-hero.png` });
 
 const mobile = await browser.newPage({
   viewport: { width: 390, height: 844 },
@@ -80,6 +117,10 @@ await mobile.waitForTimeout(700);
 await mobile.locator('[role="tab"]').nth(2).click();
 await mobile.waitForTimeout(500);
 await mobile.screenshot({ path: `${outputDir}/mobile-workflow.png` });
+
+await mobile.locator("#outputs").scrollIntoViewIfNeeded();
+await mobile.waitForTimeout(500);
+await mobile.screenshot({ path: `${outputDir}/mobile-outputs.png` });
 
 await mobile.locator("#feedback").scrollIntoViewIfNeeded();
 await mobile.waitForTimeout(500);

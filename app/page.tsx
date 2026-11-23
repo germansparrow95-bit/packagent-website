@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DownloadPanel } from "@/components/download-panel";
 import { FeedbackForm } from "@/components/feedback-form";
 import { HeroScene } from "@/components/hero-scene";
+import { OutputShowcase } from "@/components/output-showcase";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { WorkflowDemo } from "@/components/workflow-demo";
@@ -117,7 +118,7 @@ function FeatureGrid() {
             <span className="feature-label">ONE REVISION</span>
             <h3>一次生成，<br />贯穿所有视图。</h3>
             <p>SVG、PDF、DXF、网页 3D 与 Blender 文件都来自同一个已确认版本。</p>
-            <div className="format-orbit" aria-label="支持导出的文件格式">
+            <div className="format-orbit" role="img" aria-label="支持导出的文件格式">
               <span>SVG</span>
               <span>PDF</span>
               <span>DXF</span>
@@ -247,10 +248,28 @@ function PrecisionSection() {
 }
 
 export default function Home() {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://packagent-website-vm2o.vercel.app";
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "PackAgent",
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Windows 10, Windows 11",
+    description:
+      "将自然语言需求、包装规格、二维刀模、折叠预览与 Blender 模型连接为同一条本地设计流程。",
+    softwareVersion: "0.1.4",
+    license: "https://opensource.org/license/mit",
+    codeRepository: "https://github.com/germansparrow95-bit/packagent-website",
+    downloadUrl:
+      "https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4",
+    url: siteUrl,
+  };
+
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="hero" id="top">
           <div className="hero-copy">
             <div className="hero-eyebrow">
@@ -294,7 +313,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="manifesto-section">
+        <section className="manifesto-section" data-header-theme="dark">
           <Reveal>
             <span className="manifesto-kicker">PACKAGING, REIMAGINED.</span>
             <p className="manifesto">
@@ -321,9 +340,10 @@ export default function Home() {
         </section>
 
         <PrecisionSection />
+        <OutputShowcase />
         <FeatureGrid />
 
-        <section className="privacy-section" id="privacy">
+        <section className="privacy-section" id="privacy" data-header-theme="dark">
           <div className="privacy-shell">
             <Reveal className="privacy-copy">
               <span className="eyebrow eyebrow-light">Private by architecture</span>
@@ -386,8 +406,12 @@ export default function Home() {
             <div className="download-notes">
               <span>Windows 10 / 11 · 64 位</span>
               <span>Node.js 24 + Blender 5.2.2</span>
-              <span>本机运行 · 设计辅助</span>
+              <span>macOS / Linux 暂未支持</span>
             </div>
+            <p className="download-caveat">
+              PackAgent 输出用于设计检查与首版打样。正式投产前，仍须由纸盒厂核对刀模、
+              纸厚和压痕，并制作实物样品验证。
+            </p>
           </Reveal>
         </section>
       </main>
@@ -395,7 +419,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <a className="brand brand-footer" href="#top">
+            <a className="brand brand-footer" href="/#top">
               <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
               <span>PackAgent</span>
             </a>
@@ -406,6 +430,7 @@ export default function Home() {
               <strong>产品</strong>
               <a href="#product">精度</a>
               <a href="#workflow">工作流</a>
+              <a href="#outputs">成果输出</a>
               <a href="#capabilities">能力</a>
             </div>
             <div>
@@ -427,6 +452,10 @@ export default function Home() {
           <span>软件结果用于设计辅助，正式投产前须由纸盒厂审核并制作实物样品。</span>
         </div>
       </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
     </>
   );
 }

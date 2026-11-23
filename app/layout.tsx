@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "PackAgent 包装设计工作台" }],
   },
+  alternates: {
+    canonical: "/",
+  },
   twitter: {
     card: "summary_large_image",
     title: "PackAgent — 从一句需求，到一个盒子",

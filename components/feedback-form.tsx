@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type SubmitState =
   | { kind: "idle" }
@@ -10,11 +10,32 @@ type SubmitState =
 
 export function FeedbackForm() {
   const [state, setState] = useState<SubmitState>({ kind: "idle" });
+  const [invalidField, setInvalidField] = useState<"email" | "message" | null>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setInvalidField("email");
+      setState({ kind: "error", message: "请填写有效的邮箱地址，或留空。" });
+      emailRef.current?.focus();
+      return;
+    }
+
+    if (message.length < 5) {
+      setInvalidField("message");
+      setState({ kind: "error", message: "请至少填写 5 个字符，说明你的问题或建议。" });
+      messageRef.current?.focus();
+      return;
+    }
+
+    setInvalidField(null);
     setState({ kind: "submitting" });
 
     try {
@@ -62,7 +83,7 @@ export function FeedbackForm() {
           </div>
         </div>
 
-        <form className="feedback-form" onSubmit={submit}>
+        <form className="feedback-form" onSubmit={submit} noValidate>
           <div className="feedback-fields">
             <label>
               <span>称呼</span>
@@ -71,11 +92,17 @@ export function FeedbackForm() {
             <label>
               <span>邮箱</span>
               <input
+                ref={emailRef}
                 name="email"
                 type="email"
                 maxLength={254}
                 autoComplete="email"
                 placeholder="选填，便于回复"
+                aria-invalid={invalidField === "email"}
+                aria-describedby="feedback-email-help"
+                onChange={() => {
+                  if (invalidField === "email") setInvalidField(null);
+                }}
               />
             </label>
           </div>
@@ -89,16 +116,28 @@ export function FeedbackForm() {
             </select>
           </label>
           <label>
-            <span>具体内容</span>
+            <span>具体内容 <i className="required-mark">必填</i></span>
             <textarea
+              ref={messageRef}
               name="message"
               minLength={5}
               maxLength={2000}
               rows={5}
               required
+              aria-invalid={invalidField === "message"}
+              aria-describedby="feedback-message-help"
               placeholder="请描述你正在解决的问题，或希望 PackAgent 下一步支持什么…"
+              onChange={() => {
+                if (invalidField === "message") setInvalidField(null);
+              }}
             />
           </label>
+          <span className="visually-hidden" id="feedback-email-help">
+            邮箱选填，填写时必须是有效邮箱地址。
+          </span>
+          <span className="visually-hidden" id="feedback-message-help">
+            必填，5 到 2000 个字符。
+          </span>
           <label className="feedback-honeypot" aria-hidden="true">
             Website
             <input name="website" tabIndex={-1} autoComplete="off" />
@@ -111,6 +150,9 @@ export function FeedbackForm() {
               {state.kind === "success" || state.kind === "error" ? state.message : "单次最多提交 2,000 字"}
             </p>
           </div>
+          <p className="feedback-privacy">
+            反馈仅项目团队可见，不会公开展示，也不会写入你的项目文件。
+          </p>
         </form>
       </div>
     </section>

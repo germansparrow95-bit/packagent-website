@@ -3,22 +3,61 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  ["产品", "/#product"],
-  ["工作流", "/#workflow"],
-  ["能力", "/#capabilities"],
-  ["安装", "/install"],
-  ["下载", "/#download"],
+  { label: "产品", href: "/#product", section: "product" },
+  { label: "工作流", href: "/#workflow", section: "workflow" },
+  { label: "成果", href: "/#outputs", section: "outputs" },
+  { label: "能力", href: "/#capabilities", section: "capabilities" },
+  { label: "安装", href: "/install", section: "install" },
+  { label: "下载", href: "/#download", section: "download" },
 ] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const [darkHeader, setDarkHeader] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const sectionIds = [
+      "workflow",
+      "product",
+      "outputs",
+      "capabilities",
+      "privacy",
+      "download",
+    ];
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setActive(window.location.pathname === "/install" ? "install" : "");
+
+      if (window.location.pathname !== "/") return;
+
+      let current = "";
+      for (const id of sectionIds) {
+        const node = document.getElementById(id);
+        if (node && window.scrollY >= node.offsetTop - 150) current = id;
+      }
+      setActive(current);
+
+      const headerLine = 72;
+      setDarkHeader(
+        Array.from(
+          document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]'),
+        ).some((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.top <= headerLine && rect.bottom >= headerLine;
+        }),
+      );
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   function handleNavigation(
@@ -26,6 +65,8 @@ export function SiteHeader() {
     href: string,
   ) {
     setOpen(false);
+    const nextSection = links.find((link) => link.href === href)?.section;
+    if (nextSection) setActive(nextSection);
     if (!href.startsWith("/#")) return;
 
     const target = document.querySelector(href.slice(1));
@@ -37,7 +78,15 @@ export function SiteHeader() {
   }
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+    <>
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <header
+        className={[
+          "site-header",
+          scrolled ? "is-scrolled" : "",
+          darkHeader ? "on-dark" : "",
+        ].filter(Boolean).join(" ")}
+      >
       <a className="brand" href="/" aria-label="PackAgent 首页">
         <span className="brand-mark" aria-hidden="true">
           <i />
@@ -47,11 +96,17 @@ export function SiteHeader() {
         <span>PackAgent</span>
       </a>
 
-      <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="主导航">
-        {links.map(([label, href]) => (
+      <nav
+        id="mobile-navigation"
+        className={`main-nav ${open ? "is-open" : ""}`}
+        aria-label="主导航"
+      >
+        {links.map(({ label, href, section }) => (
           <a
             key={href}
             href={href}
+            className={active === section ? "is-active" : ""}
+            aria-current={active === section ? "page" : undefined}
             onClick={(event) => handleNavigation(event, href)}
           >
             {label}
@@ -80,6 +135,7 @@ export function SiteHeader() {
           <span />
         </button>
       </div>
-    </header>
+      </header>
+    </>
   );
 }

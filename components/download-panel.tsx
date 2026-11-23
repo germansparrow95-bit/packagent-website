@@ -32,6 +32,7 @@ function ArrowIcon() {
 export function DownloadPanel() {
   const [release, setRelease] = useState<PublicRelease | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -55,6 +56,26 @@ export function DownloadPanel() {
       active = false;
     };
   }, []);
+
+  async function copyHash() {
+    if (!release?.sha256) return;
+
+    try {
+      await navigator.clipboard.writeText(release.sha256);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = release.sha256;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }
 
   return (
     <div className="download-card">
@@ -91,9 +112,21 @@ export function DownloadPanel() {
         </Link>
       )}
       {release?.sha256 ? (
-        <p className="download-hash">
-          SHA256 <code>{release.sha256.slice(0, 20)}…{release.sha256.slice(-8)}</code>
-        </p>
+        <div className="download-verification">
+          <div className="download-verification-head">
+            <span>SHA256 完整校验值</span>
+            <button type="button" onClick={copyHash} aria-live="polite">
+              {copied ? "已复制" : "复制哈希"}
+            </button>
+          </div>
+          <code>{release.sha256}</code>
+          <div className="download-badges">
+            {release.version === "0.1.4" ? (
+              <span className="unsigned-badge">当前版本未代码签名</span>
+            ) : null}
+            <span>下载后可用 SHA256 校验文件完整性</span>
+          </div>
+        </div>
       ) : null}
     </div>
   );
