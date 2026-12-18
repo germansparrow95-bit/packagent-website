@@ -35,12 +35,9 @@ await desktop.waitForTimeout(1800);
 await inspect(desktop, "desktop");
 await desktop.screenshot({ path: `${outputDir}/desktop-hero.png` });
 
-const fallbackStyle = await desktop.addStyleTag({
-  content:
-    ".fallback-box-scene { opacity: 1 !important; } .hero-stage canvas { display: none !important; }",
-});
-await desktop.screenshot({ path: `${outputDir}/desktop-hero-fallback.png` });
-await fallbackStyle.evaluate((node) => node.remove());
+if (!(await desktop.locator(".studio-workbench").isVisible())) {
+  errors.push("desktop: hero product workbench is not visible");
+}
 
 await desktop.getByRole("link", { name: "工作流", exact: true }).first().click();
 await desktop.waitForTimeout(250);

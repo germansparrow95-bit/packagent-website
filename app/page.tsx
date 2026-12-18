@@ -1,247 +1,171 @@
 import Link from "next/link";
+import { BoxLibrary } from "@/components/box-library";
 import { DownloadPanel } from "@/components/download-panel";
 import { FeedbackForm } from "@/components/feedback-form";
-import { HeroScene } from "@/components/hero-scene";
 import { OutputShowcase } from "@/components/output-showcase";
-import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
+import { StudioWorkbench } from "@/components/studio-workbench";
 import { WorkflowDemo } from "@/components/workflow-demo";
+import "./redesign.css";
 
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M4 9h10M10 5l4 4-4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
     </svg>
   );
 }
 
-function FeatureGrid() {
+function GeometrySection() {
   return (
-    <section className="section capabilities-section" id="capabilities">
-      <div className="section-inner">
-        <Reveal className="section-heading">
-          <span className="eyebrow">Built for the whole path</span>
-          <h2>设计之外，<br />每一处也恰到好处。</h2>
-          <p>从需求到文件，从屏幕到 Blender。不是堆叠功能，而是让每一步自然接上下一步。</p>
-        </Reveal>
+    <section className="studio-geometry" id="product" aria-labelledby="geometry-title">
+      <div className="studio-container studio-geometry-grid">
+        <div className="geometry-copy">
+          <span className="studio-kicker">DETERMINISTIC GEOMETRY</span>
+          <h2 id="geometry-title">尺寸先被确认，<br />刀模才开始生成。</h2>
+          <p>
+            PackAgent 的目标盒内尺寸、材料和纸厚先经过规则校验，再由固定几何程序生成切线、
+            压线与面板。改一个参数，就会得到新的规格版本，不会混用旧模型。
+          </p>
 
-        <div className="feature-grid">
-          <Reveal className="feature-card feature-card-dark feature-card-blender" delay={40}>
-            <div className="feature-copy">
-              <span className="feature-label">BLENDER NATIVE</span>
-              <h3>让盒子，<br />真的在眼前折起来。</h3>
-              <p>本机 Blender 生成带关键帧的 .blend、GLB 与四张渲染图。</p>
+          <div className="geometry-rules" aria-label="几何与输入规则">
+            <div>
+              <span>盒内长 / 宽 / 高</span>
+              <strong>50–2000 / 50–1200 / 50–1500 mm</strong>
             </div>
-            <div className="blender-visual" aria-hidden="true">
-              <div className="blender-halo" />
-              <svg className="blender-box" viewBox="0 0 430 330">
-                <defs>
-                  <linearGradient id="blender-lid" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#f4eddf" />
-                    <stop offset="1" stopColor="#d9ceba" />
-                  </linearGradient>
-                  <linearGradient id="blender-front" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#d8cdb9" />
-                    <stop offset="1" stopColor="#a79b88" />
-                  </linearGradient>
-                  <linearGradient id="blender-right" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#b9ad99" />
-                    <stop offset="1" stopColor="#7f7567" />
-                  </linearGradient>
-                  <linearGradient id="blender-left" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#c9beaa" />
-                    <stop offset="1" stopColor="#918675" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M65 150 225 105 175 45 15 90Z"
-                  fill="url(#blender-lid)"
-                  stroke="#d9cfbd"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M65 150 200 215 360 170 225 105Z"
-                  fill="#282a2d"
-                  stroke="#d9cfbd"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M65 150 200 215 200 295 65 230Z"
-                  fill="url(#blender-left)"
-                  stroke="#d9cfbd"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M225 105 360 170 360 250 225 185Z"
-                  fill="url(#blender-right)"
-                  stroke="#d9cfbd"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M200 215 360 170 360 250 200 295Z"
-                  fill="url(#blender-front)"
-                  stroke="#d9cfbd"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M91 159 203 201M258 123v62M245 244v51"
-                  fill="none"
-                  stroke="#f3eddf"
-                  strokeWidth="0.8"
-                  opacity=".4"
-                />
-                <path
-                  d="M247 235 304 218 304 243 247 260Z"
-                  fill="#161719"
-                  opacity=".8"
-                />
-                <path
-                  d="M259 241h31M259 248h22"
-                  stroke="#d9cfbd"
-                  strokeWidth="0.9"
-                  opacity=".8"
-                />
-              </svg>
-              <span className="orbit orbit-one" />
-              <span className="orbit orbit-two" />
-              <div className="timeline">
-                <i />
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
+            <div>
+              <span>纸板厚度</span>
+              <strong>0.2–5 mm</strong>
             </div>
-          </Reveal>
+            <div>
+              <span>DXF 曲线离散误差</span>
+              <strong>最大弦高 0.02 mm</strong>
+            </div>
+            <div>
+              <span>轮廓检查</span>
+              <strong>E005C 面板自交直接阻断</strong>
+            </div>
+          </div>
+        </div>
 
-          <Reveal className="feature-card feature-card-light feature-card-export" delay={100}>
-            <span className="feature-label">ONE REVISION</span>
-            <h3>一次生成，<br />贯穿所有视图。</h3>
-            <p>SVG、PDF、DXF、网页 3D 与 Blender 文件都来自同一个已确认版本。</p>
-            <div className="format-orbit" role="img" aria-label="支持导出的文件格式">
-              <span>SVG</span>
-              <span>PDF</span>
-              <span>DXF</span>
-              <span>GLB</span>
-              <i>REV.06</i>
+        <div className="geometry-board" aria-label="0421 刀模结构示例">
+          <div className="geometry-board-head">
+            <div>
+              <span>DIELINE / 0421</span>
+              <strong>翻盖展示盒</strong>
             </div>
-          </Reveal>
+            <div className="geometry-revision">
+              <i />
+              REV. 06 · 已确认
+            </div>
+          </div>
 
-          <Reveal className="feature-card feature-card-warm feature-card-local" delay={40}>
-            <span className="feature-label">LOCAL FIRST</span>
-            <h3>你的项目，<br />留在你的电脑。</h3>
-            <p>项目、贴图和渲染文件保存在本机。API Key 由服务端读取，不返回浏览器。</p>
-            <div className="local-visual" aria-hidden="true">
-              <div className="device-ring ring-a" />
-              <div className="device-ring ring-b" />
-              <div className="device-core">
-                <i />
-                <span>LOCAL</span>
-              </div>
-              <span className="local-chip chip-a">127.0.0.1</span>
-              <span className="local-chip chip-b">OFFLINE READY</span>
-            </div>
-          </Reveal>
+          <div className="geometry-dieline-canvas">
+            <svg viewBox="0 0 780 520" role="img" aria-label="300×200×50 毫米翻盖展示盒刀模">
+              <defs>
+                <linearGradient id="studio-cut" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#101a35" />
+                  <stop offset="1" stopColor="#4260a7" />
+                </linearGradient>
+              </defs>
+              <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+                <path
+                  d="M140 177h500v146H140zM140 177 82 139v210l58 26M640 177l58-39v211l-58 26M140 323l-58 52v96l58-33M640 323l58 52v95l-58-32M82 471h558v-62"
+                  stroke="url(#studio-cut)"
+                  strokeWidth="2.4"
+                />
+                <path
+                  d="M236 177v146M332 177v146M430 177v146M528 177v146M140 323h500M82 375h558M82 471h558M199 138h23v39h-23zM295 138h23v39h-23zM403 138h23v39h-23zM499 138h23v39h-23z"
+                  stroke="#c08037"
+                  strokeWidth="1.5"
+                  strokeDasharray="7 5"
+                />
+              </g>
+              <g fill="#69758e" fontFamily="sans-serif" fontSize="11">
+                <text x="390" y="102" textAnchor="middle">300 mm</text>
+                <text x="714" y="258">50 mm</text>
+                <text x="38" y="394">200 mm</text>
+              </g>
+              <g fill="#2058e8">
+                <circle cx="140" cy="177" r="5" />
+                <circle cx="640" cy="323" r="5" />
+                <circle cx="82" cy="471" r="5" />
+              </g>
+            </svg>
+            <span className="geometry-tag geometry-tag-a">CUT / 切线</span>
+            <span className="geometry-tag geometry-tag-b">CREASE / 压线</span>
+          </div>
 
-          <Reveal className="feature-card feature-card-blue feature-card-artwork" delay={100}>
-            <span className="feature-label">ARTWORK</span>
-            <h3>图案落在面板，<br />也落在模型上。</h3>
-            <p>先选目标面板，再定位 PNG、JPG、SVG 或 PDF。预览与 Blender 使用同一张贴图。</p>
-            <div className="artwork-visual" aria-hidden="true">
-              <div className="artwork-card card-back" />
-              <div className="artwork-card card-mid" />
-              <div className="artwork-card card-front">
-                <span className="art-sun" />
-                <span className="art-hill hill-a" />
-                <span className="art-hill hill-b" />
-                <span className="art-word">FORM</span>
-              </div>
-            </div>
-          </Reveal>
+          <div className="geometry-board-foot">
+            <span>目标盒内尺寸 300 × 200 × 50 mm</span>
+            <strong>SVG · PDF · DXF</strong>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function PrecisionSection() {
-  return (
-    <section className="precision-section" id="product">
-      <div className="precision-inner">
-        <Reveal className="precision-copy">
-          <span className="eyebrow">Deterministic geometry</span>
-          <h2>灵感可以自由。<br />尺寸必须确定。</h2>
-          <p>
-            AI 帮助理解需求，几何程序负责生成刀模。缺少参数、材质不兼容或轮廓异常，
-            都会在你确认之前被清楚指出。
-          </p>
-          <div className="precision-points">
-            <div>
-              <strong>0.02 mm</strong>
-              <span>DXF 曲线最大弦高误差</span>
-            </div>
-            <div>
-              <strong>5</strong>
-              <span>当前受支持箱型</span>
-            </div>
-            <div>
-              <strong>1:1</strong>
-              <span>二维、三维与文件同版</span>
-            </div>
-          </div>
-        </Reveal>
+function PrivacySection() {
+  const facts = [
+    {
+      label: "PROJECT",
+      title: "项目与规格",
+      detail: "JSON 保存在当前用户的数据目录，不随安装包上传。",
+    },
+    {
+      label: "MEDIA",
+      title: "Artwork 与渲染",
+      detail: "贴图 PNG、.blend、GLB 和渲染图留在本机。",
+    },
+    {
+      label: "NETWORK",
+      title: "DeepSeek 是可选能力",
+      detail: "只有用户发起对话或视觉检查时，相关材料才发送到云端。",
+    },
+    {
+      label: "SECRET",
+      title: "API Key 不返回浏览器",
+      detail: "服务只显示“已配置”状态，不把密钥值返回到页面。",
+    },
+  ];
 
-        <Reveal className="dieline-board" delay={100}>
-          <div className="board-top">
-            <span>dieline_0421.svg</span>
-            <span className="board-status"><i /> 300 × 200 × 50 mm</span>
+  return (
+    <section
+      className="studio-privacy"
+      id="privacy"
+      data-header-theme="dark"
+      aria-labelledby="privacy-title"
+    >
+      <div className="studio-container studio-privacy-grid">
+        <div className="studio-privacy-copy">
+          <span className="studio-kicker studio-kicker-light">LOCAL BY ARCHITECTURE</span>
+          <h2 id="privacy-title">默认在本机。<br />联网由你决定。</h2>
+          <p>
+            官网运行在云端；PackAgent 工作台包含云端依赖，但官网不会隐藏这一点。
+            手工规格、几何生成、导出与本机 Blender 流程都可以在不连接 AI 的情况下使用。
+          </p>
+          <div className="privacy-address">
+            <span className="privacy-pulse" />
+            Local service
+            <code>127.0.0.1:3077–3090</code>
           </div>
-          <svg viewBox="0 0 760 540" role="img" aria-label="0421 包装刀模结构图">
-            <defs>
-              <linearGradient id="cutGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#1d1e1d" />
-                <stop offset="1" stopColor="#545550" />
-              </linearGradient>
-              <filter id="softGlow">
-                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <g className="dieline-main" fill="none" strokeLinejoin="round" strokeLinecap="round">
-              <path
-                className="dieline-cut"
-                d="M134 184h492v154H134zM134 184 76 140v222l58 30M626 184l60-44v222l-60 30M134 338l-58 54v102l58-36M626 338l60 54v102l-60-36M76 494h550v-66"
-              />
-              <path
-                className="dieline-fold"
-                d="M230 184v154M326 184v154M434 184v154M530 184v154M134 338h492M76 392h550M76 494h550M196 140h22v44h-22zM292 140h22v44h-22zM400 140h22v44h-22zM496 140h22v44h-22z"
-              />
-              <path
-                className="dieline-cut faint"
-                d="M310 430h140v64H310zM310 455h140"
-              />
-            </g>
-            <g className="dieline-guides">
-              <path d="M134 119h492M134 110v18M626 110v18" />
-              <text x="380" y="99" textAnchor="middle">300 mm</text>
-              <path d="M690 184v154M681 184h18M681 338h18" />
-              <text x="718" y="265">50 mm</text>
-              <path d="M76 550v-56M68 550h16M68 494h16" />
-              <text x="45" y="527">200 mm</text>
-            </g>
-            <circle className="marker marker-a" cx="134" cy="184" r="4" />
-            <circle className="marker marker-b" cx="626" cy="338" r="4" />
-            <circle className="marker marker-c" cx="76" cy="494" r="4" />
-          </svg>
-          <div className="board-bottom">
-            <span><i className="solid" /> CUT</span>
-            <span><i className="dash" /> CREASE</span>
-            <span><i className="dot" /> PANEL</span>
-          </div>
-        </Reveal>
+        </div>
+
+        <div className="privacy-ledger">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <span>{fact.label}</span>
+              <strong>{fact.title}</strong>
+              <p>{fact.detail}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -267,195 +191,167 @@ export default function Home() {
   };
 
   return (
-    <>
+    <div className="studio-shell">
       <SiteHeader />
       <main id="main-content">
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <div className="hero-eyebrow">
-              <span className="eyebrow-dot" />
-              PackAgent 0.1.4
-              <span>为包装设计而生</span>
+        <section className="studio-hero" id="top">
+          <div className="studio-hero-grid" aria-hidden="true" />
+          <div className="studio-container studio-hero-layout">
+            <div className="studio-hero-copy">
+              <div className="studio-hero-status">
+                <span />
+                PACKAGENT 0.1.4
+                <i>Windows Desktop</i>
+              </div>
+              <h1>
+                包装设计，
+                <br />
+                从需求到刀模。
+              </h1>
+              <p>
+                描述产品、确认尺寸，PackAgent 生成二维刀模与可折叠模型，
+                并导出 SVG、PDF、DXF、GLB 和 Blender 文件。
+              </p>
+              <div className="studio-hero-actions">
+                <a className="studio-button studio-button-primary" href="#workflow">
+                  查看完整流程
+                  <ArrowIcon />
+                </a>
+                <a className="studio-button studio-button-ghost" href="#download">
+                  下载 Windows 版
+                  <ArrowIcon />
+                </a>
+              </div>
+              <div className="studio-hero-facts">
+                <div>
+                  <strong>5</strong>
+                  <span>受支持箱型</span>
+                </div>
+                <div>
+                  <strong>0.02 mm</strong>
+                  <span>DXF 最大弦高误差</span>
+                </div>
+                <div>
+                  <strong>1:1</strong>
+                  <span>同版 2D / 3D / 文件</span>
+                </div>
+              </div>
             </div>
-            <h1>
-              从一句需求，
-              <br />
-              <span>到一个盒子。</span>
-            </h1>
-            <p className="hero-lead">
-              让 AI 理解需求，让几何保持确定。
-              从规格草稿到刀模、折叠预览与 Blender，每一步都在同一个版本里。
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#workflow">
-                探索工作流
-                <ArrowIcon />
-              </a>
-              <Link className="text-link" href="/install">
-                查看系统要求
-                <ArrowIcon />
-              </Link>
+
+            <div className="studio-workbench-wrap">
+              <span className="studio-float-label studio-float-label-top">
+                <i />
+                当前规格已确认
+              </span>
+              <StudioWorkbench />
+              <span className="studio-float-label studio-float-label-bottom">
+                SVG · PDF · DXF · GLB · .blend
+              </span>
             </div>
-          </div>
-
-          <HeroScene />
-
-          <div className="hero-foot">
-            <span>需求理解</span>
-            <i />
-            <span>参数化几何</span>
-            <i />
-            <span>二维刀模</span>
-            <i />
-            <span>折叠动画</span>
-            <i />
-            <span>Blender</span>
           </div>
         </section>
 
-        <section className="manifesto-section" data-header-theme="dark">
-          <Reveal>
-            <span className="manifesto-kicker">PACKAGING, REIMAGINED.</span>
-            <p className="manifesto">
-              复杂的留给我们。
-              <br />
-              <span>你只需要做决定。</span>
-            </p>
-          </Reveal>
-          <div className="manifesto-orbit" aria-hidden="true">
-            <span />
-            <i />
-          </div>
-        </section>
-
-        <section className="workflow-section" id="workflow">
-          <div className="section-inner">
-            <Reveal className="section-heading centered">
-              <span className="eyebrow">A calmer way to design</span>
-              <h2>一次流畅的创造，<br />从第一个问题开始。</h2>
-              <p>任何规格变化都会形成新版本，旧确认和旧文件不会悄悄混进新结果。</p>
-            </Reveal>
+        <section className="studio-process" id="workflow" aria-labelledby="workflow-title">
+          <div className="studio-container">
+            <div className="studio-section-head">
+              <div>
+                <span className="studio-kicker">FOUR CHECKPOINTS</span>
+                <h2 id="workflow-title">四个阶段，<br />每一步都有可检查的结果。</h2>
+              </div>
+              <p>
+                AI 只负责理解需求，规则程序负责几何，最终规格必须由用户确认。
+                每次规格变化都会形成新版本，旧刀模和模型不会继续冒充当前结果。
+              </p>
+            </div>
             <WorkflowDemo />
           </div>
         </section>
 
-        <PrecisionSection />
+        <GeometrySection />
         <OutputShowcase />
-        <FeatureGrid />
-
-        <section className="privacy-section" id="privacy" data-header-theme="dark">
-          <div className="privacy-shell">
-            <Reveal className="privacy-copy">
-              <span className="eyebrow eyebrow-light">Private by architecture</span>
-              <h2>默认在本机。<br />联网由你决定。</h2>
-              <p>
-                PackAgent 只监听 127.0.0.1。项目、贴图和 Blender 文件留在你的电脑；
-                只有当你发起 AI 对话或视觉检查时，相关材料才会发送到 DeepSeek。
-              </p>
-              <a className="button button-light" href="#capabilities">
-                了解数据边界
-                <ArrowIcon />
-              </a>
-            </Reveal>
-            <Reveal className="privacy-visual" delay={100}>
-              <div className="privacy-window">
-                <div className="privacy-top">
-                  <span className="status-dot" />
-                  Local connection
-                  <strong>127.0.0.1</strong>
-                </div>
-                <div className="privacy-center">
-                  <div className="privacy-node node-user">
-                    <span>YOU</span>
-                    <i />
-                  </div>
-                  <div className="privacy-path path-a" />
-                  <div className="privacy-path path-b" />
-                  <div className="privacy-node node-app">
-                    <span>PA</span>
-                    <small>PackAgent</small>
-                  </div>
-                  <div className="privacy-node node-data">
-                    <span>DATA</span>
-                    <small>本机数据目录</small>
-                  </div>
-                  <div className="privacy-node node-ai">
-                    <span>AI</span>
-                    <small>可选 · 需授权</small>
-                  </div>
-                </div>
-                <div className="privacy-bottom">
-                  <span>API Key</span>
-                  <i />
-                  <strong>仅服务端读取</strong>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
+        <BoxLibrary />
+        <PrivacySection />
         <FeedbackForm />
 
-        <section className="download-section" id="download">
-          <div className="download-glow" />
-          <Reveal className="download-inner">
-            <span className="eyebrow">Ready when you are</span>
-            <h2>下一步，<br />开始做第一个盒子。</h2>
-            <p>在 Windows 电脑上运行。可使用内置 Blender，也可以在安装时选择已有版本。</p>
-            <DownloadPanel />
-            <div className="download-notes">
-              <span>Windows 10 / 11 · 64 位</span>
-              <span>Node.js 24 + Blender 5.2.2</span>
-              <span>macOS / Linux 暂未支持</span>
+        <section className="studio-download" id="download" aria-labelledby="download-title">
+          <div className="studio-download-orbit" aria-hidden="true" />
+          <div className="studio-container studio-download-grid">
+            <div className="studio-download-copy">
+              <span className="studio-kicker studio-kicker-light">PACKAGENT FOR WINDOWS</span>
+              <h2 id="download-title">从第一个盒子开始。</h2>
+              <p>
+                Windows 10 / 11 64 位。可在安装时选择已有 Blender，或使用安装包内置的
+                Blender 5.2.2 LTS。macOS 与 Linux 当前不受支持。
+              </p>
+              <div className="studio-download-disclaimer">
+                <strong>投产前必须完成</strong>
+                <span>
+                  由纸盒厂核对刀模、纸厚和压痕，并制作实物样品。当前输出用于设计检查与首版打样。
+                </span>
+              </div>
             </div>
-            <p className="download-caveat">
-              PackAgent 输出用于设计检查与首版打样。正式投产前，仍须由纸盒厂核对刀模、
-              纸厚和压痕，并制作实物样品验证。
-            </p>
-          </Reveal>
+            <DownloadPanel />
+          </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-main">
-          <div className="footer-brand">
+      <footer className="studio-footer">
+        <div className="studio-container studio-footer-main">
+          <div className="studio-footer-brand">
             <a className="brand brand-footer" href="/#top">
-              <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+              <span className="brand-mark" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
               <span>PackAgent</span>
             </a>
-            <p>把包装设计的复杂，收进一条清晰的路径。</p>
+            <p>包装结构设计辅助工具。把 AI 理解、几何生成和 Blender 模型放进同一个版本。</p>
           </div>
-          <div className="footer-links">
+          <div className="studio-footer-links">
             <div>
               <strong>产品</strong>
-              <a href="#product">精度</a>
               <a href="#workflow">工作流</a>
+              <a href="#product">几何规则</a>
               <a href="#outputs">成果输出</a>
-              <a href="#capabilities">能力</a>
+              <a href="#capabilities">支持箱型</a>
             </div>
             <div>
-              <strong>支持</strong>
+              <strong>交付</strong>
               <Link href="/install">安装说明</Link>
-              <a href="#privacy">数据与隐私</a>
-              <a href="#download">版本下载</a>
+              <a href="#privacy">数据边界</a>
+              <a href="#download">Windows 下载</a>
             </div>
             <div>
-              <strong>关于</strong>
-              <span>设计辅助软件</span>
+              <strong>开源</strong>
+              <a
+                href="https://github.com/germansparrow95-bit/packagent-website"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Release
+              </a>
               <span>MIT License</span>
-              <span>Made for Windows</span>
             </div>
           </div>
         </div>
-        <div className="footer-bottom">
+        <div className="studio-container studio-footer-bottom">
           <span>© 2026 PackAgent</span>
-          <span>软件结果用于设计辅助，正式投产前须由纸盒厂审核并制作实物样品。</span>
+          <span>设计辅助软件，不替代结构工程师、纸盒厂与实物测试。</span>
         </div>
       </footer>
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
-    </>
+    </div>
   );
 }

@@ -71,7 +71,7 @@ export function FeedbackForm() {
       <div className="feedback-inner">
         <div className="feedback-copy">
           <span className="eyebrow">Feedback matters</span>
-          <h2>有想法？<br />让它成为下一版。</h2>
+          <h2>有想法？<br />一起做下一版。</h2>
           <p>
             遇到问题、需要新的箱型，或者对工作流有不同设想，都可以直接告诉我们。
             反馈会保存在项目数据库中，不会公开显示。
