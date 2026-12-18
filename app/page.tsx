@@ -319,7 +319,7 @@ export default function Home() {
             <div>
               <strong>交付</strong>
               <Link href="/install">安装说明</Link>
-              <a href="#privacy">数据边界</a>
+              <Link href="/privacy">数据与隐私</Link>
               <a href="#download">Windows 下载</a>
             </div>
             <div>
