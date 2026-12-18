@@ -213,11 +213,11 @@ export default function Home() {
                 并导出 SVG、PDF、DXF、GLB 和 Blender 文件。
               </p>
               <div className="studio-hero-actions">
-                <a className="studio-button studio-button-primary" href="#workflow">
+                <a className="studio-button studio-button-ghost" href="#workflow">
                   查看完整流程
                   <ArrowIcon />
                 </a>
-                <a className="studio-button studio-button-ghost" href="#download">
+                <a className="studio-button studio-button-primary" href="#download">
                   下载 Windows 版
                   <ArrowIcon />
                 </a>
