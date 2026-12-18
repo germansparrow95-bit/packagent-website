@@ -31,7 +31,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 | `download_events` | 每次受控下载的来源与时间 |
 | `feedback` | 用户反馈、处理状态和可选联系方式 |
 
-初始化脚本会创建版本 `0.1.4` 的未发布草稿，但不会生成虚构安装包。管理员补全
+初始化脚本会创建版本 `0.1.5` 的未发布草稿，但不会生成虚构安装包。管理员补全
 真实文件地址后，官网下载区才会显示下载按钮。
 
 ## 公共接口
@@ -72,12 +72,12 @@ $headers = @{
 }
 
 $body = @{
-  version = "0.1.4"
+  version = "0.1.5"
   channel = "stable"
   platform = "win-x64"
-  fileName = "PackAgent-Setup-0.1.4-win-x64.exe"
-  fileUrl = "https://download.example.com/PackAgent-Setup-0.1.4-win-x64.exe"
-  fileSize = 338690048
+  fileName = "PackAgent-Setup-0.1.5-win-x64.exe"
+  fileUrl = "https://download.example.com/PackAgent-Setup-0.1.5-win-x64.exe"
+  fileSize = 335010895
   sha256 = "替换为真实SHA256"
   releaseNotes = "首个 Windows 发布版本。"
   isPublished = $true

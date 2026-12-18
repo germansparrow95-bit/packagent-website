@@ -182,11 +182,11 @@ export default function Home() {
     operatingSystem: "Windows 10, Windows 11",
     description:
       "将自然语言需求、包装规格、二维刀模、折叠预览与 Blender 模型连接为同一条本地设计流程。",
-    softwareVersion: "0.1.4",
+    softwareVersion: "0.1.5",
     license: "https://opensource.org/license/mit",
     codeRepository: "https://github.com/germansparrow95-bit/packagent-website",
     downloadUrl:
-      "https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4",
+      "https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5",
     url: siteUrl,
   };
 
@@ -200,7 +200,7 @@ export default function Home() {
             <div className="studio-hero-copy">
               <div className="studio-hero-status">
                 <span />
-                PACKAGENT 0.1.4
+                PACKAGENT 0.1.5
                 <i>Windows Desktop</i>
               </div>
               <h1>
@@ -241,7 +241,7 @@ export default function Home() {
             <div className="studio-workbench-wrap">
               <span className="studio-float-label studio-float-label-top">
                 <i />
-                当前规格已确认
+                真实布局示意 · 当前规格已确认
               </span>
               <StudioWorkbench />
               <span className="studio-float-label studio-float-label-bottom">
@@ -332,7 +332,7 @@ export default function Home() {
                 GitHub
               </a>
               <a
-                href="https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4"
+                href="https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5"
                 target="_blank"
                 rel="noreferrer"
               >

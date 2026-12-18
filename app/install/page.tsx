@@ -42,7 +42,7 @@ export default function InstallPage() {
         </section>
 
         <section className="install-notice">
-          <strong>Windows 0.1.4 已可下载。</strong>
+          <strong>Windows 0.1.5 已可下载。</strong>
           <p>
             返回首页下载区即可获取安装包和 SHA256 校验信息。当前安装包未进行
             Authenticode 代码签名，Windows 可能提示“未知发布者”；安装前请核对

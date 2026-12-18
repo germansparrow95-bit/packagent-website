@@ -275,6 +275,334 @@
   box-shadow: 0 18px 50px rgba(18, 25, 35, 0.12);
 }
 
+.real-app-shot {
+  margin: 0;
+  border: 1px solid rgba(16, 25, 45, 0.16);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f2f4f8;
+  box-shadow: 0 18px 50px rgba(18, 25, 35, 0.14);
+}
+
+.real-app-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Actual PackAgent 0.1.5 workbench reference */
+.real-app {
+  border: 1px solid #cfdad3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #edf1ed;
+  color: #172421;
+  box-shadow: 0 18px 50px rgba(18, 25, 35, 0.12);
+}
+
+.real-topbar {
+  min-height: 47px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #153b32;
+  color: #fff;
+}
+
+.real-topbar > div,
+.real-topbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.real-topbar > div:first-child {
+  gap: 10px;
+}
+
+.real-topbar strong {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.real-topbar > div:first-child span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 8px;
+}
+
+.real-topbar-actions {
+  gap: 7px;
+  font-size: 7px;
+}
+
+.real-topbar-actions > span {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.real-topbar-actions b {
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 7px;
+  font-weight: 550;
+}
+
+.real-history {
+  min-height: 56px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.real-history > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.real-history > div:first-child strong {
+  font-size: 8px;
+}
+
+.real-history > div:first-child span {
+  color: #697872;
+  font-size: 6px;
+}
+
+.real-project-card {
+  width: 46%;
+  padding: 7px 9px;
+  border: 1px solid #1f745a;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #e7f2eb;
+}
+
+.real-project-card strong {
+  overflow: hidden;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.real-project-card span {
+  overflow: hidden;
+  color: #5d7068;
+  font-size: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.real-layout {
+  padding: 0 10px 10px;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 10px;
+}
+
+.real-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #d6e0da;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(23, 55, 43, 0.04);
+}
+
+.real-heading > span {
+  color: #217860;
+  font-size: 6px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.real-heading h3 {
+  margin: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.real-heading p {
+  margin: 0;
+  color: #687970;
+  font-size: 6px;
+  line-height: 1.55;
+}
+
+.real-conversation {
+  height: 148px;
+  margin: 9px 0 7px;
+  padding: 7px;
+  border: 1px solid #e0e8e1;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f7f9f6;
+}
+
+.real-bubble {
+  margin: 5px 0;
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 6px;
+  line-height: 1.5;
+}
+
+.real-bubble.user {
+  margin-left: 18px;
+  background: #dceee4;
+}
+
+.real-bubble.assistant {
+  margin-right: 18px;
+  border: 1px solid #e3ebe5;
+  background: #fff;
+}
+
+.real-textarea {
+  height: 37px;
+  padding: 7px 8px;
+  border: 1px solid #cbd9d0;
+  border-radius: 6px;
+  color: #89968f;
+  font-size: 6px;
+}
+
+.real-send {
+  height: 25px;
+  margin-top: 5px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: #1f745a;
+  color: #fff;
+  font-size: 6px;
+  font-weight: 650;
+}
+
+.real-field-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.real-field-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.real-field-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #40544b;
+  font-size: 6px;
+}
+
+.real-field-grid b {
+  height: 25px;
+  padding: 0 7px;
+  border: 1px solid #cbd9d0;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #23312c;
+  font-size: 6px;
+  font-weight: 600;
+}
+
+.real-group-title {
+  margin-top: 8px;
+  color: #34483f;
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.real-spec-actions {
+  margin-top: 9px;
+  display: flex;
+  gap: 5px;
+}
+
+.real-spec-actions span,
+.real-downloads span {
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #1f745a;
+  color: #fff;
+  font-size: 5.5px;
+  font-weight: 600;
+}
+
+.real-spec-actions span:first-child {
+  background: #dcebe2;
+  color: #1a5b45;
+}
+
+.real-spec-actions span:last-child {
+  background: #194b3d;
+}
+
+.real-status {
+  margin-top: 7px;
+  padding: 6px 7px;
+  border: 1px solid #d8e7da;
+  border-radius: 5px;
+  background: #f2f7f2;
+  color: #42594f;
+  font-size: 6px;
+}
+
+.real-results {
+  grid-column: 1 / -1;
+}
+
+.real-result-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.real-result-grid > div > strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 7px;
+}
+
+.real-preview-box {
+  height: 118px;
+  border: 1px solid #dce7df;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fafcf9;
+}
+
+.real-preview-box svg {
+  width: 94%;
+  height: 94%;
+}
+
+.real-downloads {
+  margin-top: 7px;
+  display: flex;
+  gap: 5px;
+}
+
+.real-downloads span {
+  min-width: 68px;
+  text-align: center;
+}
+
 .workbench-topbar {
   height: 56px;
   padding: 0 18px;
@@ -1288,6 +1616,52 @@
   .studio-workbench-wrap {
     padding: 8px;
     border-radius: 21px;
+  }
+
+  .real-app {
+    border-radius: 14px;
+  }
+
+  .real-topbar {
+    min-height: 42px;
+    padding: 0 11px;
+  }
+
+  .real-topbar > div:first-child span,
+  .real-topbar-actions > span,
+  .real-topbar-actions b:first-of-type {
+    display: none;
+  }
+
+  .real-history {
+    min-height: 50px;
+    padding: 7px 10px;
+  }
+
+  .real-history > div:first-child span {
+    display: none;
+  }
+
+  .real-project-card {
+    width: 58%;
+  }
+
+  .real-layout {
+    padding: 0 7px 7px;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .real-card {
+    padding: 11px;
+  }
+
+  .real-conversation {
+    height: 132px;
+  }
+
+  .real-results {
+    display: none;
   }
 
   .studio-float-label {

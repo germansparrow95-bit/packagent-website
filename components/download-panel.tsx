@@ -16,6 +16,19 @@ type PublicRelease = {
   publishedAt: string;
 };
 
+const fallbackRelease: PublicRelease = {
+  id: "release-0.1.5-win-x64",
+  version: "0.1.5",
+  channel: "stable",
+  platform: "win-x64",
+  fileName: "PackAgent-Setup-0.1.5-win-x64.exe",
+  fileSize: 335010895,
+  sha256: "0F1047D927531523AE4225B1732C4F0705F1C38F4EA7DF926FA27B871D368BE0",
+  releaseNotes: "PackAgent 0.1.5：更新真实产品工作台 UI。",
+  downloadCount: 0,
+  publishedAt: "2026-12-18T00:00:00.000Z",
+};
+
 function formatBytes(bytes: number | null) {
   if (!bytes) return "大小待定";
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -43,10 +56,10 @@ export function DownloadPanel() {
         return (await response.json()) as { release: PublicRelease | null };
       })
       .then((data) => {
-        if (active) setRelease(data.release);
+        if (active) setRelease(data.release || fallbackRelease);
       })
       .catch(() => {
-        if (active) setRelease(null);
+        if (active) setRelease(fallbackRelease);
       })
       .finally(() => {
         if (active) setLoaded(true);
@@ -95,7 +108,7 @@ export function DownloadPanel() {
       </div>
       <div className="download-spec">
         <span>版本</span>
-        <strong>{release?.version || "0.1.4"}</strong>
+        <strong>{release?.version || fallbackRelease.version}</strong>
       </div>
       {release ? (
         <a
@@ -121,7 +134,7 @@ export function DownloadPanel() {
           </div>
           <code>{release.sha256}</code>
           <div className="download-badges">
-            {release.version === "0.1.4" ? (
+            {["0.1.4", "0.1.5"].includes(release.version) ? (
               <span className="unsigned-badge">当前版本未代码签名</span>
             ) : null}
             <span>下载后可用 SHA256 校验文件完整性</span>

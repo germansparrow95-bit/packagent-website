@@ -4,14 +4,14 @@
 
 - Live website: https://packagent-website-vm2o.vercel.app
 - Source repository: https://github.com/germansparrow95-bit/packagent-website
-- Windows release: https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4
+- Windows release: https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5
 - Installer:
-  https://github.com/germansparrow95-bit/packagent-website/releases/download/v0.1.4/PackAgent-Setup-0.1.4-win-x64.exe
+  https://github.com/germansparrow95-bit/packagent-website/releases/download/v0.1.5/PackAgent-Setup-0.1.5-win-x64.exe
 
 ## Stack
 
 - Next.js 16, React 19 and TypeScript
-- React Three Fiber / Three.js hero model
+- Real PackAgent workbench reference image in the hero
 - Next.js Route Handlers for the backend
 - Drizzle ORM with libSQL
 - Local SQLite-compatible database in development

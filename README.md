@@ -56,17 +56,16 @@ npm run test:api
 
 ## 安装包
 
-`v0.1.4` 安装包已上传到 GitHub Releases：
+`v0.1.5` 安装包已上传到 GitHub Releases：
 
-- Release：https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.4
-- 下载：https://github.com/germansparrow95-bit/packagent-website/releases/download/v0.1.4/PackAgent-Setup-0.1.4-win-x64.exe
+- Release：https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5
+- 下载：https://github.com/germansparrow95-bit/packagent-website/releases/download/v0.1.5/PackAgent-Setup-0.1.5-win-x64.exe
 
-- 文件大小：338,491,349 bytes
-- SHA256：`DCCB5C7087052FBFDACB7E60D58D1B4CB5F935F2496BDDF6495CFDD517B46B16`
+- 文件大小：335,010,895 bytes
+- SHA256：`0F1047D927531523AE4225B1732C4F0705F1C38F4EA7DF926FA27B871D368BE0`
 - Authenticode：未签名
 
-本地仍保留一份 `public/downloads/PackAgent-Setup-0.1.4-win-x64.exe` 用于验证，
-但数据库中的正式下载地址已指向 GitHub Release。替换安装包后运行：
+数据库中的正式下载地址指向 GitHub Release。替换安装包后运行：
 
 ```powershell
 npm run installer:publish-local -- "public/downloads/新的安装包.exe"
@@ -77,7 +76,7 @@ npm run installer:publish-local -- "public/downloads/新的安装包.exe"
 
 ## 设计说明
 
-- 首屏使用 Three.js 呈现包装盒折叠主视觉。
+- 首屏使用改版后的 PackAgent 真实工作台截图。
 - 工作流演示覆盖需求、确认、生成和 Blender 检查四个阶段。
 - 动效遵循 `prefers-reduced-motion`，用户关闭动画时自动降级。
 - 当前站点不包含追踪脚本或外部字体请求。

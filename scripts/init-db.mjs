@@ -20,12 +20,12 @@ await client.execute({
   ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   on conflict(version, platform, channel) do nothing`,
   args: [
-    "release-0.1.4-win-x64",
-    "0.1.4",
+    "release-0.1.5-win-x64",
+    "0.1.5",
     "stable",
     "win-x64",
-    "PackAgent-Setup-0.1.4-win-x64.exe",
-    "PackAgent 首个 Windows 发布版本。",
+    "PackAgent-Setup-0.1.5-win-x64.exe",
+    "PackAgent 0.1.5：更新真实产品工作台 UI。",
     0,
     0,
     now,

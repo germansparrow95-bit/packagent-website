@@ -8,7 +8,7 @@ const databaseUrl = process.env.DATABASE_URL || "file:data/packagent.db";
 const authToken = process.env.DATABASE_AUTH_TOKEN || undefined;
 const installerPath =
   process.argv[2] ||
-  "public/downloads/PackAgent-Setup-0.1.4-win-x64.exe";
+  "public/downloads/PackAgent-Setup-0.1.5-win-x64.exe";
 const fileName = path.basename(installerPath);
 
 if (!/^PackAgent-Setup-\d+\.\d+\.\d+-win-x64\.exe$/i.test(fileName)) {

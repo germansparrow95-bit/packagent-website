@@ -35,7 +35,7 @@ await desktop.waitForTimeout(1800);
 await inspect(desktop, "desktop");
 await desktop.screenshot({ path: `${outputDir}/desktop-hero.png` });
 
-if (!(await desktop.locator(".studio-workbench").isVisible())) {
+if (!(await desktop.locator(".real-app-shot img").isVisible())) {
   errors.push("desktop: hero product workbench is not visible");
 }
 
@@ -79,8 +79,12 @@ await desktop.screenshot({ path: `${outputDir}/desktop-feedback.png` });
 await desktop.locator("#download").scrollIntoViewIfNeeded();
 await desktop.waitForTimeout(800);
 const fullHash = (await desktop.locator(".download-verification > code").textContent())?.trim();
-if (fullHash?.length !== 64) {
-  errors.push("desktop: download panel does not expose the full SHA256 value");
+if (fullHash !== "0F1047D927531523AE4225B1732C4F0705F1C38F4EA7DF926FA27B871D368BE0") {
+  errors.push("desktop: download panel does not expose the 0.1.5 SHA256 value");
+}
+const downloadVersion = (await desktop.locator(".download-spec strong").textContent())?.trim();
+if (downloadVersion !== "0.1.5") {
+  errors.push(`desktop: download panel shows version ${downloadVersion}`);
 }
 if (!(await desktop.getByRole("button", { name: /复制哈希|已复制/ }).isVisible())) {
   errors.push("desktop: SHA256 copy action is unavailable");

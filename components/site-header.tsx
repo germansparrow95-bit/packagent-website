@@ -115,7 +115,7 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-actions">
-        <span className="version-pill">v0.1.4</span>
+        <span className="version-pill">v0.1.5</span>
         <a
           className="button button-small"
           href="/#download"
