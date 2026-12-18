@@ -5,6 +5,13 @@
   --studio-line: rgba(18, 25, 35, 0.12);
   --studio-blue: #2058e8;
   --studio-orange: #d78038;
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  --soft: #747d8a;
+  --line: var(--studio-line);
+  --paper: var(--studio-paper);
+  --blue: var(--studio-blue);
+  --orange: var(--studio-orange);
   background: var(--studio-paper);
   color: var(--studio-ink);
 }
