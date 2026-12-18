@@ -43,7 +43,7 @@ function ArrowIcon() {
 }
 
 export function DownloadPanel() {
-  const [release, setRelease] = useState<PublicRelease | null>(null);
+  const [release, setRelease] = useState<PublicRelease | null>(fallbackRelease);
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
 
