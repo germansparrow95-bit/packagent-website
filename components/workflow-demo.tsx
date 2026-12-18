@@ -157,13 +157,12 @@ export function WorkflowDemo() {
 
   return (
     <div className="workflow-demo">
-      <div className="workflow-tabs" role="tablist" aria-label="PackAgent 工作流">
+      <div className="workflow-tabs" role="group" aria-label="PackAgent 工作流">
         {stages.map((stage, index) => (
           <button
             key={stage.number}
             type="button"
-            role="tab"
-            aria-selected={active === index}
+            aria-pressed={active === index}
             className={active === index ? "is-active" : ""}
             onClick={() => setActive(index)}
           >
