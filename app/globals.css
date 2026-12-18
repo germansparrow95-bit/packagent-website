@@ -2310,9 +2310,21 @@ button {
   box-shadow: 0 0 0 4px rgba(29, 29, 31, 0.06);
 }
 
+.feedback-form input:focus-visible,
+.feedback-form select:focus-visible,
+.feedback-form textarea:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.22);
+}
+
 .feedback-form [aria-invalid="true"] {
   border-color: #b64b3c;
   box-shadow: 0 0 0 4px rgba(182, 75, 60, 0.09);
+}
+
+.feedback-form [aria-invalid="true"]:focus-visible {
+  border-color: #b64b3c;
+  box-shadow: 0 0 0 3px rgba(182, 75, 60, 0.22);
 }
 
 .feedback-honeypot {
