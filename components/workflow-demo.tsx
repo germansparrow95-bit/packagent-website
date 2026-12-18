@@ -88,10 +88,10 @@ function ConfirmStage() {
       <div className="confirm-grid">
         <div className="confirm-field wide"><span>箱型</span><strong>E005C · 飞机盒</strong></div>
         <div className="confirm-field wide"><span>材料</span><strong>瓦楞纸板 · 3.0 mm</strong></div>
-        <div className="confirm-field"><span>盒内长</span><strong>180 mm</strong></div>
-        <div className="confirm-field"><span>盒内宽</span><strong>110 mm</strong></div>
-        <div className="confirm-field"><span>盒内高</span><strong>70 mm</strong></div>
-        <div className="confirm-field"><span>每侧缓冲</span><strong>15 mm</strong></div>
+        <div className="confirm-field"><span>盒内长</span><strong>300 mm</strong></div>
+        <div className="confirm-field"><span>盒内宽</span><strong>200 mm</strong></div>
+        <div className="confirm-field"><span>盒内高</span><strong>50 mm</strong></div>
+        <div className="confirm-field"><span>每侧缓冲</span><strong>5 mm</strong></div>
       </div>
       <div className="confirm-bar">
         <div><span className="status-dot" />兼容性检查通过</div>
