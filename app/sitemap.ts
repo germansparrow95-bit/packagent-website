@@ -5,16 +5,17 @@ const siteUrl =
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl.replace(/\/$/, "");
+  const lastModified = new Date();
   return [
     {
       url: base,
-      lastModified: new Date("2026-11-23"),
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${base}/install`,
-      lastModified: new Date("2026-11-23"),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
