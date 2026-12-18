@@ -26,8 +26,10 @@ export function SiteHeader() {
       "privacy",
       "download",
     ];
+    let frame = 0;
 
-    const onScroll = () => {
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 24);
       setActive(window.location.pathname === "/install" ? "install" : "");
 
@@ -51,12 +53,17 @@ export function SiteHeader() {
       );
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const scheduleUpdate = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
     };
   }, []);
 
