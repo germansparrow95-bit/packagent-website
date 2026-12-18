@@ -45,7 +45,7 @@ function ArrowIcon() {
 export function DownloadPanel() {
   const [release, setRelease] = useState<PublicRelease | null>(fallbackRelease);
   const [loaded, setLoaded] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
 
   useEffect(() => {
     let active = true;
@@ -74,20 +74,14 @@ export function DownloadPanel() {
     if (!release?.sha256) return;
 
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(release.sha256);
+      setCopyState("copied");
     } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = release.sha256;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      textarea.remove();
+      setCopyState("manual");
     }
 
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    window.setTimeout(() => setCopyState("idle"), 1800);
   }
 
   return (
@@ -129,7 +123,11 @@ export function DownloadPanel() {
           <div className="download-verification-head">
             <span>SHA256 完整校验值</span>
             <button type="button" onClick={copyHash} aria-live="polite">
-              {copied ? "已复制" : "复制哈希"}
+              {copyState === "copied"
+                ? "已复制"
+                : copyState === "manual"
+                  ? "请手动复制"
+                  : "复制哈希"}
             </button>
           </div>
           <code>{release.sha256}</code>
