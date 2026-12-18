@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 type SubmitState =
@@ -152,6 +153,18 @@ export function FeedbackForm() {
           </div>
           <p className="feedback-privacy">
             反馈仅项目团队可见，不会公开展示，也不会写入你的项目文件。
+            {" "}
+            <Link
+              href="/privacy"
+              style={{
+                color: "inherit",
+                textDecoration: "underline",
+                textUnderlineOffset: 2,
+              }}
+            >
+              查看数据与隐私说明
+            </Link>
+            。
           </p>
         </form>
       </div>
