@@ -259,8 +259,8 @@ export default function Home() {
                   <span>DXF 最大弦高误差</span>
                 </div>
                 <div>
-                  <strong>1:1</strong>
-                  <span>同版 2D / 3D / 文件</span>
+                  <strong>同版联动</strong>
+                  <span>2D / 3D / 文件同源</span>
                 </div>
               </div>
             </div>
