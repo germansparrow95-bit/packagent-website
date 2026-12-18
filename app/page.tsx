@@ -174,20 +174,47 @@ function PrivacySection() {
 export default function Home() {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://packagent-website-vm2o.vercel.app";
+  const canonicalSiteUrl = siteUrl.replace(/\/$/, "");
   const softwareSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "PackAgent",
-    applicationCategory: "DesignApplication",
-    operatingSystem: "Windows 10, Windows 11",
-    description:
-      "将自然语言需求、包装规格、二维刀模、折叠预览与 Blender 模型连接为同一条本地设计流程。",
-    softwareVersion: "0.1.5",
-    license: "https://opensource.org/license/mit",
-    codeRepository: "https://github.com/germansparrow95-bit/packagent-website",
-    downloadUrl:
-      "https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5",
-    url: siteUrl,
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${canonicalSiteUrl}/#software`,
+        name: "PackAgent",
+        applicationCategory: "DesignApplication",
+        operatingSystem: "Windows 10, Windows 11",
+        description:
+          "将自然语言需求、包装规格、二维刀模、折叠预览与 Blender 模型连接为同一条本地设计流程。",
+        softwareVersion: "0.1.5",
+        license: "https://opensource.org/license/mit",
+        codeRepository:
+          "https://github.com/germansparrow95-bit/packagent-website",
+        downloadUrl:
+          "https://github.com/germansparrow95-bit/packagent-website/releases/tag/v0.1.5",
+        url: canonicalSiteUrl,
+        publisher: { "@id": `${canonicalSiteUrl}/#organization` },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${canonicalSiteUrl}/#website`,
+        url: canonicalSiteUrl,
+        name: "PackAgent",
+        inLanguage: "zh-CN",
+        publisher: { "@id": `${canonicalSiteUrl}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${canonicalSiteUrl}/#organization`,
+        name: "PackAgent",
+        url: canonicalSiteUrl,
+        sameAs: ["https://github.com/germansparrow95-bit/packagent-website"],
+        logo: {
+          "@type": "ImageObject",
+          url: `${canonicalSiteUrl}/icon.svg`,
+        },
+      },
+    ],
   };
 
   return (
